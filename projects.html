@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人项目 — Vutumn</title>
+<meta name="description" content="Vutumn 的个人项目：巨构解压短视频、AI 短片《言えなかった花の名前》、3D 场景分镜工作台。">
+<style>
+  :root{
+    --bg:#0c0d10; --panel:#15161b; --ink:#f2efe8; --muted:#a49f93;
+    --line:rgba(242,239,232,.14); --rust:#c96f4a; --amber:#e8b04b;
+    --teal:#5fb8ad; --violet:#8b7fd4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.75}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--rust);color:#fff}
+  nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;
+    justify-content:space-between;padding:20px 36px;
+    background:linear-gradient(180deg,rgba(12,13,16,.85),transparent);backdrop-filter:blur(6px)}
+  .logo{font-weight:800;letter-spacing:.28em;font-size:15px}
+  .logo em{font-style:normal;color:var(--rust)}
+  .tabs{display:flex;gap:6px;border:1px solid var(--line);border-radius:999px;padding:5px;
+    background:rgba(255,255,255,.03)}
+  .tabs a{padding:7px 20px;border-radius:999px;font-size:14px;color:var(--muted);
+    transition:color .25s,background .25s}
+  .tabs a:hover{color:var(--ink)}
+  .tabs a.on{background:var(--ink);color:#111;font-weight:600}
+
+  .wrap{max-width:1060px;margin:0 auto;padding:0 36px}
+  header{padding:158px 0 30px;position:relative}
+  header::before{content:"";position:absolute;inset:-40% -30% auto;height:560px;
+    background:radial-gradient(40% 60% at 82% 0%,rgba(201,111,74,.28),transparent 70%),
+               radial-gradient(34% 55% at 8% 10%,rgba(95,184,173,.18),transparent 70%);
+    filter:blur(50px);pointer-events:none}
+  .kicker{position:relative;color:var(--amber);letter-spacing:.42em;font-size:13px;margin-bottom:22px}
+  h1{position:relative;font-size:clamp(44px,8vw,88px);font-weight:800;line-height:1.08}
+  h1 .grad{background:linear-gradient(92deg,var(--amber),var(--rust) 50%,var(--violet));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{position:relative;margin-top:26px;color:var(--muted);font-size:18px;max-width:620px}
+
+  .list{padding:56px 0 10px;display:grid;gap:22px}
+  .proj{position:relative;border:1px solid var(--line);border-radius:24px;overflow:hidden;
+    background:var(--panel);display:grid;grid-template-columns:1.15fr .85fr;min-height:300px;
+    transition:transform .3s,border-color .3s}
+  .proj:hover{transform:translateY(-4px);border-color:rgba(232,176,75,.5)}
+  .proj .body{padding:40px 42px}
+  .proj .no{color:var(--rust);letter-spacing:.3em;font-size:13px}
+  .proj h2{font-size:clamp(26px,3.6vw,38px);font-weight:800;margin:14px 0 12px;line-height:1.25}
+  .proj p{color:var(--muted);font-size:16px;max-width:520px}
+  .tags{margin-top:22px;display:flex;gap:8px;flex-wrap:wrap}
+  .tag{font-size:12px;color:var(--muted);border:1px solid var(--line);
+    border-radius:999px;padding:3px 12px}
+  .status{margin-top:26px;display:inline-flex;align-items:center;gap:9px;
+    font-size:14px;color:var(--amber)}
+  .status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber);
+    box-shadow:0 0 12px var(--amber)}
+  .art{position:relative;min-height:260px}
+  .art svg{position:absolute;inset:0;width:100%;height:100%}
+  .a1{background:linear-gradient(180deg,#1b1c22,#121317)}
+  .a2{background:linear-gradient(160deg,#20222e,#14151d)}
+  .a3{background:linear-gradient(200deg,#16211f,#101417)}
+
+  footer{padding:84px 0 46px;color:var(--muted);font-size:14px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer a:hover{color:var(--amber)}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(max-width:760px){
+    nav{padding:16px 20px}.wrap{padding:0 22px}header{padding-top:128px}
+    .proj{grid-template-columns:1fr}.proj .body{padding:32px 26px}.art{min-height:210px;order:-1}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">VUTUMN<em>.</em></a>
+  <div class="tabs">
+    <a href="index.html">主页</a>
+    <a class="on" href="projects.html">个人项目</a>
+    <a href="https://github.com/Vutumn">GitHub</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header>
+    <div class="kicker">PERSONAL PROJECTS</div>
+    <h1>个人<span class="grad">项目</span></h1>
+    <p class="lede">三个正在生长的作品：一条解压的巨构、一部没能说出口的故事、一个为创作而造的工具。</p>
+  </header>
+
+  <main class="list">
+
+    <article class="proj reveal">
+      <div class="body">
+        <div class="no">PROJECT 01 · AI 视频</div>
+        <h2>巨构解压短视频</h2>
+        <p>科幻末世里人与自然的尺度对比。一座巨构占满画面的 65%–90% 并被裁切，
+           人物只是占高 1%–3% 的背影剪影，长焦压缩、前景遮挡、侧边一线亮口，
+           一盏小于 1% 的暖窗，野草一年比一年高。一首歌拆成 12 集，
+           核心只有一个词：解压。</p>
+        <div class="tags">
+          <span class="tag">图生视频</span><span class="tag">12 集</span>
+          <span class="tag">竖屏 / 横屏</span><span class="tag">原创配乐</span>
+        </div>
+        <div class="status">进行中 · 首尾两集已成片</div>
+      </div>
+      <div class="art a1" aria-hidden="true">
+        <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMax slice">
+          <path d="M215 320 L228 60 L258 8 L290 60 L302 320 Z" fill="#26272f"/>
+          <path d="M302 320 L340 120 L400 120 L400 320 Z" fill="#17181e"/>
+          <rect x="252" y="128" width="9" height="12" fill="#e8b04b"/>
+          <rect x="272" y="205" width="6" height="9" fill="#e8b04b" opacity=".45"/>
+          <circle cx="150" cy="286" r="4" fill="#0a0a0c"/>
+          <path d="M150 290 l0 18 M150 297 l-7 8 M150 297 l7 6 M150 308 l-6 11 M150 308 l7 11"
+                stroke="#0a0a0c" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+          <path d="M40 320 q5-22 2-38 M66 320 q-3-17 4-30 M96 320 q7-26 0-42"
+                stroke="#46543c" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="70" cy="60" r="26" fill="#e8b04b" opacity=".14"/>
+        </svg>
+      </div>
+    </article>
+
+    <article class="proj reveal">
+      <div class="body">
+        <div class="no">PROJECT 02 · AI 短片</div>
+        <h2>言えなかった花の名前</h2>
+        <p>四人关系的 AI 短片。大学二年级的校园，第一人称视角——镜头就是拓海的眼睛，
+           只看得见他的手、膝盖和影子。讲义室、中庭、图书馆、天台，
+           还有那些到了嘴边、终究没能说出口的话。</p>
+        <div class="tags">
+          <span class="tag">第一人称</span><span class="tag">剧本 23 节</span>
+          <span class="tag">人物 / 场景资产</span><span class="tag">Seedance 提示词</span>
+        </div>
+        <div class="status">进行中 · 资产与提示词打磨</div>
+      </div>
+      <div class="art a2" aria-hidden="true">
+        <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice">
+          <circle cx="316" cy="66" r="30" fill="#e8b04b" opacity=".8"/>
+          <path d="M0 252 L400 252 L400 320 L0 320 Z" fill="#191b26"/>
+          <path d="M30 252 L120 150 L210 252 Z" fill="#232636"/>
+          <path d="M170 252 L268 128 L366 252 Z" fill="#1d2030"/>
+          <g fill="#f2efe8">
+            <circle cx="92" cy="96" r="3"/><circle cx="140" cy="64" r="2.4"/>
+            <circle cx="196" cy="104" r="2.8"/><circle cx="238" cy="52" r="2"/>
+            <circle cx="58" cy="150" r="2.2"/><circle cx="348" cy="150" r="2.4"/>
+          </g>
+          <g stroke="#8b7fd4" stroke-width="2.4" fill="none" stroke-linecap="round">
+            <path d="M196 252 q0-34 -14-52"/><path d="M196 252 q2-38 16-56"/>
+            <path d="M196 252 q0-44 0-64"/>
+          </g>
+          <g fill="#c9b8e8">
+            <ellipse cx="180" cy="196" rx="7" ry="11" transform="rotate(-24 180 196)"/>
+            <ellipse cx="214" cy="192" rx="7" ry="11" transform="rotate(24 214 192)"/>
+            <ellipse cx="196" cy="182" rx="7" ry="12"/>
+          </g>
+        </svg>
+      </div>
+    </article>
+
+    <article class="proj reveal">
+      <div class="body">
+        <div class="no">PROJECT 03 · 创作工具</div>
+        <h2>3D 场景分镜工作台</h2>
+        <p>在浏览器里预演一场戏：上传场景图半自动建模，拖动人物、画移动路线、
+           排 30 秒内的镜头切换与小动作，导出参考视频、时间码拼图和提示词。
+           生成之前，先把构图、站位和节奏控制住，少抽卡、省积分。</p>
+        <div class="tags">
+          <span class="tag">Three.js</span><span class="tag">人物拖拽 / 路线</span>
+          <span class="tag">时间轴</span><span class="tag">导出提示词</span>
+        </div>
+        <div class="status">进行中 · 持续迭代</div>
+      </div>
+      <div class="art a3" aria-hidden="true">
+        <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice">
+          <g stroke="#2c3a37" stroke-width="1">
+            <path d="M0 80 H400 M0 160 H400 M0 240 H400 M80 0 V320 M160 0 V320 M240 0 V320 M320 0 V320"/>
+          </g>
+          <rect x="228" y="176" width="132" height="66" rx="8" fill="#22302c"/>
+          <rect x="228" y="176" width="132" height="20" rx="8" fill="#2b3d37"/>
+          <path d="M52 272 C130 272 150 196 224 196" stroke="#5fb8ad" stroke-width="3"
+                fill="none" stroke-dasharray="7 7" stroke-linecap="round"/>
+          <circle cx="52" cy="272" r="8" fill="#5fb8ad"/>
+          <circle cx="224" cy="196" r="8" fill="#c96f4a"/>
+          <circle cx="150" cy="238" r="6" fill="#e8b04b"/>
+          <g stroke="#f2efe8" stroke-width="3.4" stroke-linecap="round" fill="none">
+            <path d="M118 210 l0 26 M118 219 l-10 9 M118 219 l11 7 M118 236 l-8 15 M118 236 l9 15"/>
+          </g>
+          <circle cx="118" cy="200" r="6" fill="#f2efe8"/>
+          <path d="M316 66 l44 22 l-44 22 l0-44 Z" fill="none" stroke="#e8b04b" stroke-width="3"/>
+          <circle cx="292" cy="88" r="17" fill="none" stroke="#e8b04b" stroke-width="3"/>
+        </svg>
+      </div>
+    </article>
+
+  </main>
+
+  <footer>
+    <span>© 2026 Vutumn · 新时代的 AI 人</span>
+    <span><a href="index.html">← 回主页</a> · <a href="https://github.com/Vutumn">GitHub</a></span>
+  </footer>
+</div>
+
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+  }), {threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>

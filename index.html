@@ -3,94 +3,270 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vutumn — AI 影像与工具</title>
-<meta name="description" content="Vutumn 的个人主页：AI 短片、巨构解压短视频与创作工具。">
+<title>Vutumn — 新时代的 AI 人</title>
+<meta name="description" content="Vutumn 的个人主页：AI 影像、短片与创作工具。新时代的 AI 人，富有艺术气息、表现力与想象力。">
 <style>
   :root{
-    --bg:#101114; --panel:#17181d; --line:#26272e;
-    --text:#ece9e2; --muted:#9b978c; --accent:#c96f4a; --warm:#e8b04b;
+    --bg:#0c0d10; --ink:#f2efe8; --muted:#a49f93; --line:rgba(242,239,232,.14);
+    --rust:#c96f4a; --amber:#e8b04b; --teal:#5fb8ad; --violet:#8b7fd4;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--text);
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);overflow-x:hidden;
     font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
-    line-height:1.7;-webkit-font-smoothing:antialiased}
+    -webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
-  header{padding:96px 0 64px;border-bottom:1px solid var(--line);
-    background:radial-gradient(720px 360px at 78% -10%,rgba(201,111,74,.20),transparent 65%),
-               radial-gradient(560px 300px at 8% 0%,rgba(232,176,75,.10),transparent 60%)}
-  .kicker{color:var(--accent);letter-spacing:.35em;font-size:13px;margin-bottom:18px}
-  h1{font-size:56px;line-height:1.15;font-weight:700;letter-spacing:.01em}
-  .tagline{margin-top:20px;font-size:19px;color:var(--muted);max-width:620px}
-  .links{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
-  .btn{border:1px solid var(--line);border-radius:999px;padding:9px 20px;font-size:15px;
-    background:rgba(255,255,255,.03);transition:border-color .2s,background .2s}
-  .btn:hover{border-color:var(--accent);background:rgba(201,111,74,.12)}
-  section{padding:56px 0 8px}
-  h2{font-size:15px;letter-spacing:.3em;color:var(--muted);font-weight:600;margin-bottom:26px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px 24px}
-  .card .no{color:var(--accent);font-size:13px;letter-spacing:.2em}
-  .card h3{font-size:21px;margin:10px 0 8px}
-  .card p{color:var(--muted);font-size:15px}
-  .tags{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
-  .tag{font-size:12px;color:var(--muted);border:1px solid var(--line);
-    border-radius:999px;padding:2px 10px}
-  .about p{color:var(--muted);font-size:16px;max-width:680px}
-  footer{margin-top:72px;padding:28px 0 44px;border-top:1px solid var(--line);
-    color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-  @media(max-width:560px){h1{font-size:40px}header{padding:64px 0 48px}}
+  ::selection{background:var(--rust);color:#fff}
+
+  /* ---------- nav ---------- */
+  nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;
+    justify-content:space-between;padding:20px 36px;
+    background:linear-gradient(180deg,rgba(12,13,16,.82),transparent);
+    backdrop-filter:blur(6px)}
+  .logo{font-weight:800;letter-spacing:.28em;font-size:15px}
+  .logo em{font-style:normal;color:var(--rust)}
+  .tabs{display:flex;gap:6px;border:1px solid var(--line);border-radius:999px;padding:5px;
+    background:rgba(255,255,255,.03)}
+  .tabs a{padding:7px 20px;border-radius:999px;font-size:14px;color:var(--muted);
+    transition:color .25s,background .25s}
+  .tabs a:hover{color:var(--ink)}
+  .tabs a.on{background:var(--ink);color:#111;font-weight:600}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;
+    justify-content:center;padding:130px 36px 70px;overflow:hidden}
+  #stars{position:absolute;inset:0;width:100%;height:100%}
+  .aurora{position:absolute;inset:-20%;pointer-events:none;filter:blur(70px);opacity:.55;
+    background:
+      radial-gradient(42% 38% at 78% 18%,rgba(201,111,74,.55),transparent 70%),
+      radial-gradient(36% 34% at 12% 30%,rgba(95,184,173,.34),transparent 70%),
+      radial-gradient(40% 42% at 55% 88%,rgba(139,127,212,.30),transparent 70%);
+    animation:drift 16s ease-in-out infinite alternate}
+  @keyframes drift{from{transform:translate3d(-2%,-1%,0) scale(1)}
+                   to{transform:translate3d(2%,2%,0) scale(1.07)}}
+  .tower{position:absolute;right:-4vw;bottom:0;height:92%;opacity:.9;pointer-events:none}
+  .hero-in{position:relative;z-index:2;max-width:1060px;margin:0 auto;width:100%}
+  .kicker{display:flex;align-items:center;gap:14px;color:var(--amber);
+    letter-spacing:.42em;font-size:13px;margin-bottom:30px}
+  .kicker::before{content:"";width:44px;height:1px;background:var(--amber)}
+  h1{font-size:clamp(52px,9.5vw,124px);line-height:1.04;font-weight:800;letter-spacing:.01em}
+  h1 .grad{background:linear-gradient(92deg,var(--amber),var(--rust) 45%,var(--violet));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  h1 .thin{display:block;font-weight:300;color:var(--muted);
+    font-size:.42em;letter-spacing:.34em;margin-top:22px}
+  .lede{margin-top:38px;font-size:clamp(17px,2.2vw,21px);line-height:1.85;
+    color:#d8d3c8;max-width:640px}
+  .lede b{color:var(--ink)}
+  .cta{margin-top:46px;display:flex;gap:16px;flex-wrap:wrap}
+  .btn{border-radius:999px;padding:14px 30px;font-size:16px;font-weight:600;
+    transition:transform .25s,box-shadow .25s,border-color .25s}
+  .btn.solid{background:linear-gradient(92deg,var(--amber),var(--rust));color:#171310}
+  .btn.solid:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(201,111,74,.35)}
+  .btn.ghost{border:1px solid var(--line);color:var(--ink)}
+  .btn.ghost:hover{border-color:var(--teal);transform:translateY(-2px)}
+  .scroll{position:absolute;left:36px;bottom:30px;z-index:2;color:var(--muted);
+    font-size:12px;letter-spacing:.34em;writing-mode:vertical-rl}
+  .scroll::after{content:"";display:block;width:1px;height:52px;margin:12px auto 0;
+    background:linear-gradient(180deg,var(--muted),transparent);
+    animation:drip 2.2s ease-in-out infinite}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}
+                  55%{transform:scaleY(1);transform-origin:top}
+                  56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ---------- marquee ---------- */
+  .marquee{border-block:1px solid var(--line);padding:20px 0;overflow:hidden;white-space:nowrap}
+  .marquee div{display:inline-block;animation:roll 30s linear infinite;
+    font-size:19px;letter-spacing:.3em;color:var(--muted)}
+  .marquee b{color:var(--ink);font-weight:600}
+  .marquee i{font-style:normal;color:var(--rust);margin:0 22px}
+  @keyframes roll{to{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  section{max-width:1060px;margin:0 auto;padding:104px 36px 20px}
+  .sec-head{display:flex;align-items:baseline;gap:20px;margin-bottom:48px}
+  .sec-head .no{color:var(--rust);letter-spacing:.3em;font-size:13px}
+  .sec-head h2{font-size:clamp(30px,4.6vw,46px);font-weight:800}
+  .manifesto{font-size:clamp(22px,3.4vw,34px);line-height:1.75;font-weight:300;max-width:860px}
+  .manifesto b{font-weight:700}
+  .manifesto .hl{color:var(--amber)}
+  .manifesto .hl2{color:var(--teal)}
+  .manifesto .hl3{color:var(--violet)}
+
+  .traits{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:64px}
+  .trait{border:1px solid var(--line);border-radius:20px;padding:30px 26px;
+    background:linear-gradient(160deg,rgba(255,255,255,.045),transparent 55%);
+    transition:transform .3s,border-color .3s}
+  .trait:hover{transform:translateY(-5px);border-color:rgba(232,176,75,.5)}
+  .trait .glyph{font-size:30px;margin-bottom:16px}
+  .trait h3{font-size:20px;margin-bottom:9px}
+  .trait p{color:var(--muted);font-size:15px;line-height:1.75}
+
+  .now{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+  .now div{border-top:1px solid var(--line);padding-top:20px}
+  .now .k{color:var(--muted);font-size:13px;letter-spacing:.28em;margin-bottom:8px}
+  .now .v{font-size:18px;line-height:1.6}
+
+  .big-link{display:block;margin:110px auto 0;max-width:1060px;padding:0 36px}
+  .big-link span{display:flex;justify-content:space-between;align-items:center;gap:20px;
+    border:1px solid var(--line);border-radius:24px;padding:38px 40px;
+    font-size:clamp(24px,4vw,40px);font-weight:800;
+    background:linear-gradient(120deg,rgba(201,111,74,.16),rgba(139,127,212,.12));
+    transition:transform .3s,border-color .3s}
+  .big-link:hover span{transform:translateY(-4px);border-color:rgba(232,176,75,.55)}
+  .big-link .arr{color:var(--amber);font-weight:300}
+
+  footer{max-width:1060px;margin:0 auto;padding:90px 36px 46px;color:var(--muted);
+    font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer a:hover{color:var(--amber)}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(max-width:640px){
+    nav{padding:16px 20px}.hero{padding:118px 22px 80px}section{padding:76px 22px 10px}
+    .tower{opacity:.38}.scroll{display:none}.big-link{padding:0 22px}
+    .big-link span{padding:30px 26px}footer{padding:70px 22px 40px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <div class="kicker">VUTUMN</div>
-    <h1>AI 影像与工具</h1>
-    <p class="tagline">用 AI 做短片和解压视频，也做让创作更顺手的工具。巨构之下，人很小，野草在长。</p>
-    <div class="links">
-      <a class="btn" href="https://github.com/Vutumn">GitHub</a>
-      <a class="btn" href="#projects">看看项目</a>
+
+<nav>
+  <a class="logo" href="index.html">VUTUMN<em>.</em></a>
+  <div class="tabs">
+    <a class="on" href="index.html">主页</a>
+    <a href="projects.html">个人项目</a>
+    <a href="https://github.com/Vutumn">GitHub</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="aurora"></div>
+  <canvas id="stars"></canvas>
+  <!-- 巨构剪影：塔占满画面，人影只有一点点 -->
+  <svg class="tower" viewBox="0 0 420 900" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+    <defs>
+      <linearGradient id="tg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#23242b"/><stop offset="1" stop-color="#14151a"/>
+      </linearGradient>
+    </defs>
+    <path d="M250 900 L262 120 L300 40 L340 120 L356 900 Z" fill="url(#tg)"/>
+    <path d="M356 900 L392 300 L420 300 L420 900 Z" fill="#101116"/>
+    <rect x="296" y="300" width="10" height="14" fill="#e8b04b" opacity=".95"/>
+    <rect x="318" y="470" width="7" height="10" fill="#e8b04b" opacity=".45"/>
+    <rect x="282" y="610" width="7" height="10" fill="#e8b04b" opacity=".3"/>
+    <ellipse cx="196" cy="884" rx="46" ry="7" fill="#000" opacity=".55"/>
+    <circle cx="196" cy="846" r="5" fill="#0a0a0c"/>
+    <path d="M196 851 l0 24 M196 860 l-9 10 M196 860 l9 8 M196 875 l-7 14 M196 875 l8 14"
+          stroke="#0a0a0c" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M60 900 q6-26 2-44 M84 900 q-4-20 4-36 M120 900 q8-30 0-50 M150 900 q-6-18 2-32"
+          stroke="#3d4a35" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </svg>
+
+  <div class="hero-in">
+    <div class="kicker">NEW ERA · AI CREATOR</div>
+    <h1>新时代的<br><span class="grad">AI 人</span>
+      <span class="thin">VUTUMN — 影像 · 故事 · 工具</span>
+    </h1>
+    <p class="lede">我用 AI 造梦：<b>巨构之下的解压短片</b>、<b>没能说出口的青春故事</b>，
+      还有让创作更顺手的<b>分镜工具</b>。机器负责生成，我负责想象、品味和最后一刀。</p>
+    <div class="cta">
+      <a class="btn solid" href="projects.html">进入个人项目 →</a>
+      <a class="btn ghost" href="#about">认识我</a>
     </div>
   </div>
+  <div class="scroll">SCROLL</div>
 </header>
 
-<main class="wrap">
-  <section id="projects">
-    <h2>项目</h2>
-    <div class="grid">
-      <article class="card">
-        <div class="no">01</div>
-        <h3>巨构解压短视频</h3>
-        <p>科幻末世里人与自然的尺度对比：一座巨构占满画面，一个小小的人影，极致的压缩感带来解压。一首歌拆成 12 集。</p>
-        <div class="tags"><span class="tag">AI 视频</span><span class="tag">图生视频</span><span class="tag">竖屏短片</span></div>
-      </article>
-      <article class="card">
-        <div class="no">02</div>
-        <h3>言えなかった花の名前</h3>
-        <p>四人关系的 AI 短片。大学校园、第一人称视角，讲那些没能说出口的话。剧本、人物与场景资产持续打磨中。</p>
-        <div class="tags"><span class="tag">AI 短片</span><span class="tag">剧本</span><span class="tag">资产设计</span></div>
-      </article>
-      <article class="card">
-        <div class="no">03</div>
-        <h3>3D 场景分镜工作台</h3>
-        <p>在浏览器里摆人物、画移动路线、排 30 秒镜头时间轴，导出参考视频和带时间码的提示词，生成之前先把画面控制住。</p>
-        <div class="tags"><span class="tag">Three.js</span><span class="tag">分镜预演</span><span class="tag">工具</span></div>
-      </article>
-    </div>
-  </section>
+<div class="marquee" aria-hidden="true"><div id="roll"></div></div>
 
-  <section class="about">
-    <h2>关于</h2>
-    <p>我是 Vutumn。关注 AI 生图与生视频的免费额度、提示词工程和创作工作流，相信先对齐方向、再动手，成品要拿证据说话。</p>
-  </section>
-</main>
+<section id="about" class="reveal">
+  <div class="sec-head"><span class="no">01</span><h2>我是谁</h2></div>
+  <p class="manifesto">我是 <b>Vutumn</b>，一个把 AI 当画笔、摄影机和乐队的人。
+    我相信<span class="hl">艺术气息</span>来自克制，<span class="hl2">表现力</span>来自对比，
+    <span class="hl3">想象力</span>来自敢把画面推到极端——塔要占满整幅画，人只留一个小小的背影。</p>
+
+  <div class="traits">
+    <article class="trait">
+      <div class="glyph">◐</div>
+      <h3>艺术气息</h3>
+      <p>低饱和的煤灰、锈红与枯草黄，一盏小于画面 1% 的暖窗。美先于解释，氛围先于剧情。</p>
+    </article>
+    <article class="trait">
+      <div class="glyph">◎</div>
+      <h3>表现力</h3>
+      <p>极致的尺度压缩、长焦的窒息感、人物细微的动作情绪。解压，来自对比被推到极限。</p>
+    </article>
+    <article class="trait">
+      <div class="glyph">✦</div>
+      <h3>想象力</h3>
+      <p>末世巨构、大学校园、储藏室的秘密。先对齐方向再动手，样张锁定感觉，然后批量生长。</p>
+    </article>
+    <article class="trait">
+      <div class="glyph">⌘</div>
+      <h3>造工具</h3>
+      <p>不只用 AI，也为创作造工具：3D 分镜工作台、提示词体系、自动化流水线，证据说话。</p>
+    </article>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="sec-head"><span class="no">02</span><h2>此刻</h2></div>
+  <div class="now">
+    <div><div class="k">正在做</div><div class="v">巨构解压系列 · 12 集</div></div>
+    <div><div class="k">正在写</div><div class="v">《言えなかった花の名前》</div></div>
+    <div><div class="k">正在造</div><div class="v">3D 场景分镜工作台</div></div>
+    <div><div class="k">信条</div><div class="v">先懂方向，再干活</div></div>
+  </div>
+</section>
+
+<a class="big-link reveal" href="projects.html">
+  <span>个人项目<span class="arr">→</span></span>
+</a>
 
 <footer>
-  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;width:100%">
-    <span>© 2026 Vutumn</span>
-    <span>Built with GitHub Pages</span>
-  </div>
+  <span>© 2026 Vutumn · 新时代的 AI 人</span>
+  <span><a href="projects.html">个人项目</a> · <a href="https://github.com/Vutumn">GitHub</a></span>
 </footer>
+
+<script>
+  // 跑马灯
+  const words = ["AI 影像","巨构解压","短片","分镜工具","提示词工程","图生视频","艺术气息","表现力","想象力"];
+  const seg = words.map(w=>`<b>${w}</b><i>✦</i>`).join("");
+  document.getElementById("roll").innerHTML = seg + seg;
+
+  // 星尘粒子
+  const cv = document.getElementById("stars"), ctx = cv.getContext("2d");
+  let W,H,ps=[];
+  function resize(){
+    W = cv.width = cv.offsetWidth * devicePixelRatio;
+    H = cv.height = cv.offsetHeight * devicePixelRatio;
+    ps = Array.from({length: Math.min(150, W/14)}, () => ({
+      x: Math.random()*W, y: Math.random()*H,
+      r: (Math.random()*1.4+.4)*devicePixelRatio,
+      s: (Math.random()*.24+.05)*devicePixelRatio,
+      o: Math.random()*.65+.15, ph: Math.random()*6.28
+    }));
+  }
+  resize(); addEventListener("resize", resize);
+  (function tick(t){
+    ctx.clearRect(0,0,W,H);
+    for(const p of ps){
+      p.y -= p.s; if(p.y < -4){ p.y = H+4; p.x = Math.random()*W; }
+      const tw = .55 + .45*Math.sin(t/900 + p.ph);
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.29);
+      ctx.fillStyle = `rgba(242,231,210,${(p.o*tw).toFixed(3)})`; ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  })(0);
+
+  // 滚动显现
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+  }), {threshold:.14});
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
 </body>
 </html>
