@@ -1,752 +1,96 @@
-<!doctype html>
-
-
-
-  
-
-
-<html class="theme-next mist use-motion" lang="zh-Hans">
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8"/>
-<meta http-equiv="X-UA-Compatible" content="IE=edge" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
-
-
-
-<meta http-equiv="Cache-Control" content="no-transform" />
-<meta http-equiv="Cache-Control" content="no-siteapp" />
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-  
-  <link href="/lib/fancybox/source/jquery.fancybox.css?v=2.1.5" rel="stylesheet" type="text/css" />
-
-
-
-
-  
-  
-  
-  
-
-  
-    
-    
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-    
-    
-    <link href="//fonts.googleapis.com/css?family=Lato:300,300italic,400,400italic,700,700italic&subset=latin,latin-ext" rel="stylesheet" type="text/css">
-  
-
-
-
-
-
-
-<link href="/lib/font-awesome/css/font-awesome.min.css?v=4.6.2" rel="stylesheet" type="text/css" />
-
-<link href="/css/main.css?v=5.1.0" rel="stylesheet" type="text/css" />
-
-
-  <meta name="keywords" content="Hexo, NexT" />
-
-
-
-
-
-
-
-
-  <link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico?v=5.1.0" />
-
-
-
-
-
-
-<meta name="description" content="这个人很懒，什么都没留下">
-<meta property="og:type" content="website">
-<meta property="og:title" content="理想乡">
-<meta property="og:url" content="http://haikelde.com/index.html">
-<meta property="og:site_name" content="理想乡">
-<meta property="og:description" content="这个人很懒，什么都没留下">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="理想乡">
-<meta name="twitter:description" content="这个人很懒，什么都没留下">
-
-
-
-<script type="text/javascript" id="hexo.configurations">
-  var NexT = window.NexT || {};
-  var CONFIG = {
-    root: '/',
-    scheme: 'Mist',
-    sidebar: {"position":"left","display":"post","offset":12,"offset_float":0,"b2t":false,"scrollpercent":false},
-    fancybox: true,
-    motion: true,
-    duoshuo: {
-      userId: '0',
-      author: '博主'
-    },
-    algolia: {
-      applicationID: '',
-      apiKey: '',
-      indexName: '',
-      hits: {"per_page":10},
-      labels: {"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}
-    }
-  };
-</script>
-
-
-
-  <link rel="canonical" href="http://haikelde.com/"/>
-
-
-
-
-
-  <title> 理想乡 </title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vutumn — AI 影像与工具</title>
+<meta name="description" content="Vutumn 的个人主页：AI 短片、巨构解压短视频与创作工具。">
+<style>
+  :root{
+    --bg:#101114; --panel:#17181d; --line:#26272e;
+    --text:#ece9e2; --muted:#9b978c; --accent:#c96f4a; --warm:#e8b04b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+  header{padding:96px 0 64px;border-bottom:1px solid var(--line);
+    background:radial-gradient(720px 360px at 78% -10%,rgba(201,111,74,.20),transparent 65%),
+               radial-gradient(560px 300px at 8% 0%,rgba(232,176,75,.10),transparent 60%)}
+  .kicker{color:var(--accent);letter-spacing:.35em;font-size:13px;margin-bottom:18px}
+  h1{font-size:56px;line-height:1.15;font-weight:700;letter-spacing:.01em}
+  .tagline{margin-top:20px;font-size:19px;color:var(--muted);max-width:620px}
+  .links{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{border:1px solid var(--line);border-radius:999px;padding:9px 20px;font-size:15px;
+    background:rgba(255,255,255,.03);transition:border-color .2s,background .2s}
+  .btn:hover{border-color:var(--accent);background:rgba(201,111,74,.12)}
+  section{padding:56px 0 8px}
+  h2{font-size:15px;letter-spacing:.3em;color:var(--muted);font-weight:600;margin-bottom:26px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px 24px}
+  .card .no{color:var(--accent);font-size:13px;letter-spacing:.2em}
+  .card h3{font-size:21px;margin:10px 0 8px}
+  .card p{color:var(--muted);font-size:15px}
+  .tags{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+  .tag{font-size:12px;color:var(--muted);border:1px solid var(--line);
+    border-radius:999px;padding:2px 10px}
+  .about p{color:var(--muted);font-size:16px;max-width:680px}
+  footer{margin-top:72px;padding:28px 0 44px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  @media(max-width:560px){h1{font-size:40px}header{padding:64px 0 48px}}
+</style>
 </head>
-
-<body itemscope itemtype="http://schema.org/WebPage" lang="zh-Hans">
-
-  
-
-
-
-
-
-  <script type="text/javascript">
-    var _hmt = _hmt || [];
-    (function() {
-      var hm = document.createElement("script");
-      hm.src = "https://hm.baidu.com/hm.js?19c5997757ee89fcf1ee243c1fb5628a";
-      var s = document.getElementsByTagName("script")[0];
-      s.parentNode.insertBefore(hm, s);
-    })();
-  </script>
-
-
-
-
-
-
-
-
-
-
-  
-  
-    
-  
-
-  <div class="container sidebar-position-left 
-   page-home 
- ">
-    <div class="headband"></div>
-
-    <header id="header" class="header" itemscope itemtype="http://schema.org/WPHeader">
-      <div class="header-inner"><div class="site-brand-wrapper">
-  <div class="site-meta ">
-    
-
-    <div class="custom-logo-site-title">
-      <a href="/"  class="brand" rel="start">
-        <span class="logo-line-before"><i></i></span>
-        <span class="site-title">理想乡</span>
-        <span class="logo-line-after"><i></i></span>
-      </a>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">VUTUMN</div>
+    <h1>AI 影像与工具</h1>
+    <p class="tagline">用 AI 做短片和解压视频，也做让创作更顺手的工具。巨构之下，人很小，野草在长。</p>
+    <div class="links">
+      <a class="btn" href="https://github.com/Vutumn">GitHub</a>
+      <a class="btn" href="#projects">看看项目</a>
     </div>
-      
-        <p class="site-subtitle">这个人很懒，什么都没留下</p>
-      
   </div>
+</header>
 
-  <div class="site-nav-toggle">
-    <button>
-      <span class="btn-bar"></span>
-      <span class="btn-bar"></span>
-      <span class="btn-bar"></span>
-    </button>
-  </div>
-</div>
-
-<nav class="site-nav">
-  
-
-  
-    <ul id="menu" class="menu">
-      
-        
-        <li class="menu-item menu-item-home">
-          <a href="/" rel="section">
-            
-              <i class="menu-item-icon fa fa-fw fa-home"></i> <br />
-            
-            首页
-          </a>
-        </li>
-      
-        
-        <li class="menu-item menu-item-archives">
-          <a href="/archives" rel="section">
-            
-              <i class="menu-item-icon fa fa-fw fa-archive"></i> <br />
-            
-            归档
-          </a>
-        </li>
-      
-        
-        <li class="menu-item menu-item-tags">
-          <a href="/tags" rel="section">
-            
-              <i class="menu-item-icon fa fa-fw fa-tags"></i> <br />
-            
-            标签
-          </a>
-        </li>
-      
-
-      
-    </ul>
-  
-
-  
-</nav>
-
-
-
- </div>
-    </header>
-
-    <main id="main" class="main">
-      <div class="main-inner">
-        <div class="content-wrap">
-          <div id="content" class="content">
-            
-  <section id="posts" class="posts-expand">
-    
-      
-
-  
-
-  
-  
-  
-
-  <article class="post post-type-normal " itemscope itemtype="http://schema.org/Article">
-    <link itemprop="mainEntityOfPage" href="http://haikelde.com/2017/04/17/第一篇博客/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="name" content="haikelde">
-      <meta itemprop="description" content="">
-      <meta itemprop="image" content="/images/userImage.jpg">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="理想乡">
-    </span>
-
-    
-      <header class="post-header">
-
-        
-        
-          <h1 class="post-title" itemprop="name headline">
-            
-            
-              
-                
-                <a class="post-title-link" href="/2017/04/17/第一篇博客/" itemprop="url">
-                  闲谈博客创建过程中的一些想法
-                </a>
-              
-            
-          </h1>
-        
-
-        <div class="post-meta">
-          <span class="post-time">
-            
-              <span class="post-meta-item-icon">
-                <i class="fa fa-calendar-o"></i>
-              </span>
-              
-                <span class="post-meta-item-text">发表于</span>
-              
-              <time title="创建于" itemprop="dateCreated datePublished" datetime="2017-04-17T18:08:23+08:00">
-                2017-04-17
-              </time>
-            
-
-            
-
-            
-          </span>
-
-          
-
-          
-            
-          
-
-          
-          
-
-          
-
-          
-
-          
-
-        </div>
-      </header>
-    
-
-
-    <div class="post-body" itemprop="articleBody">
-
-      
-      
-
-      
-        
-          
-            <h2 id="为何使用hexo"><a href="#为何使用hexo" class="headerlink" title="为何使用hexo"></a>为何使用hexo</h2><p>这个博客捣鼓了几天，刚开始是准备是用jeklly的，发现提供的主题实在不怎么样，不符合我这个程序员的审美，我理想的类型是简洁大方，一目了然，内容在中，旁边附带个分类之类的，然后对于个人的介绍应该是少之又少。而jeklly的主题，我发现大多对于作者的介绍能占大半个屏幕，对于一个博客来说，这不是反客为主吗，博客是一个分享知识的地方，而不是一个推广平台。所以内容应该是最重要的，如何让读者最快找到其所需要的，这是一个好的博客应该具有的，而不仅仅限于高质量的文章本身，还包括其配套的网站建设等等，我们可以理解其为一件产品。最后采用了hexo的主题——next，发现符合我心中对于博客的大部分念想。其实我的想法是自己亲自去设计一个博客，但是考虑到其中的成本和自己的时间限制，所以前期先采用了第三方。</p>
-<h2 id="关于构建博客的理由"><a href="#关于构建博客的理由" class="headerlink" title="关于构建博客的理由"></a>关于构建博客的理由</h2><p>当你去做一件事时，你可能会问自己为什么，如果是兴趣和理想驱动，那这件事会持续的比瞬间冒出来的想法更为持久。</p>
-<p><strong>写作是一个自我完善的过程</strong></p>
-<p>我们写作的对象不仅仅是自己还有前来阅读的读者，这是个相互的过程，我们将自己的想法传递给读者，读者反馈给我们，然后形成一种良性循环。而我们主要思考的问题就是如何将自己的想法更好地传递给读者，利用何种方式？又如何去收集相关的资料，去将自己的资料汇总成几句简单易懂的话等等，这都是我们写作者需要思考的东西，而这些东西伴随着我们写作量的增加，我相信这些能力都会潜移默化的增长。写作就是自我交流的过程，去审视自己的那些想法，然后不断的认识和理解，不断的自我改变。</p>
-<p>通过写作，你的观点会完整的展现在你的面前，还有你对于某件问题的看法和这个思考过程。当你记录下来时，又是一遍重新思考的过程，而这个过程就是自我完善，去弥补思考的漏洞和知识的空缺，重新去构建你知识的金字塔。</p>
-<p>我相信这个过程是一个长久的过程，对于我这个三分钟热度而且还具有懒癌的人来说肯定是艰难无比，那就给自己立个最低限度，一年一篇，0.0。</p>
-<p>共勉。</p>
-<p><a href="http://note.youdao.com/noteshare?id=42bd9393add3613f1e380b03ab740a86" target="_blank" rel="external">关于如何构建一个博客以及其中的坑，请点击我</a></p>
-
-          
-        
-      
+<main class="wrap">
+  <section id="projects">
+    <h2>项目</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="no">01</div>
+        <h3>巨构解压短视频</h3>
+        <p>科幻末世里人与自然的尺度对比：一座巨构占满画面，一个小小的人影，极致的压缩感带来解压。一首歌拆成 12 集。</p>
+        <div class="tags"><span class="tag">AI 视频</span><span class="tag">图生视频</span><span class="tag">竖屏短片</span></div>
+      </article>
+      <article class="card">
+        <div class="no">02</div>
+        <h3>言えなかった花の名前</h3>
+        <p>四人关系的 AI 短片。大学校园、第一人称视角，讲那些没能说出口的话。剧本、人物与场景资产持续打磨中。</p>
+        <div class="tags"><span class="tag">AI 短片</span><span class="tag">剧本</span><span class="tag">资产设计</span></div>
+      </article>
+      <article class="card">
+        <div class="no">03</div>
+        <h3>3D 场景分镜工作台</h3>
+        <p>在浏览器里摆人物、画移动路线、排 30 秒镜头时间轴，导出参考视频和带时间码的提示词，生成之前先把画面控制住。</p>
+        <div class="tags"><span class="tag">Three.js</span><span class="tag">分镜预演</span><span class="tag">工具</span></div>
+      </article>
     </div>
-
-    <div>
-      
-    </div>
-
-    <div>
-      
-    </div>
-
-    <div>
-      
-    </div>
-
-    <footer class="post-footer">
-      
-
-      
-
-      
-
-      
-      
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-
-
-    
-      
-
-  
-
-  
-  
-  
-
-  <article class="post post-type-normal " itemscope itemtype="http://schema.org/Article">
-    <link itemprop="mainEntityOfPage" href="http://haikelde.com/2017/04/17/hello-world/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="name" content="haikelde">
-      <meta itemprop="description" content="">
-      <meta itemprop="image" content="/images/userImage.jpg">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="理想乡">
-    </span>
-
-    
-      <header class="post-header">
-
-        
-        
-          <h1 class="post-title" itemprop="name headline">
-            
-            
-              
-                
-                <a class="post-title-link" href="/2017/04/17/hello-world/" itemprop="url">
-                  Hello World
-                </a>
-              
-            
-          </h1>
-        
-
-        <div class="post-meta">
-          <span class="post-time">
-            
-              <span class="post-meta-item-icon">
-                <i class="fa fa-calendar-o"></i>
-              </span>
-              
-                <span class="post-meta-item-text">发表于</span>
-              
-              <time title="创建于" itemprop="dateCreated datePublished" datetime="2017-04-17T17:48:24+08:00">
-                2017-04-17
-              </time>
-            
-
-            
-
-            
-          </span>
-
-          
-
-          
-            
-          
-
-          
-          
-
-          
-
-          
-
-          
-
-        </div>
-      </header>
-    
-
-
-    <div class="post-body" itemprop="articleBody">
-
-      
-      
-
-      
-        
-          
-            <p>Welcome to <a href="https://hexo.io/" target="_blank" rel="external">Hexo</a>! This is your very first post. Check <a href="https://hexo.io/docs/" target="_blank" rel="external">documentation</a> for more info. If you get any problems when using Hexo, you can find the answer in <a href="https://hexo.io/docs/troubleshooting.html" target="_blank" rel="external">troubleshooting</a> or you can ask me on <a href="https://github.com/hexojs/hexo/issues" target="_blank" rel="external">GitHub</a>.</p>
-<h2 id="Quick-Start"><a href="#Quick-Start" class="headerlink" title="Quick Start"></a>Quick Start</h2><h3 id="Create-a-new-post"><a href="#Create-a-new-post" class="headerlink" title="Create a new post"></a>Create a new post</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><div class="line">1</div></pre></td><td class="code"><pre><div class="line">$ hexo new <span class="string">"My New Post"</span></div></pre></td></tr></table></figure>
-<p>More info: <a href="https://hexo.io/docs/writing.html" target="_blank" rel="external">Writing</a></p>
-<h3 id="Run-server"><a href="#Run-server" class="headerlink" title="Run server"></a>Run server</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><div class="line">1</div></pre></td><td class="code"><pre><div class="line">$ hexo server</div></pre></td></tr></table></figure>
-<p>More info: <a href="https://hexo.io/docs/server.html" target="_blank" rel="external">Server</a></p>
-<h3 id="Generate-static-files"><a href="#Generate-static-files" class="headerlink" title="Generate static files"></a>Generate static files</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><div class="line">1</div></pre></td><td class="code"><pre><div class="line">$ hexo generate</div></pre></td></tr></table></figure>
-<p>More info: <a href="https://hexo.io/docs/generating.html" target="_blank" rel="external">Generating</a></p>
-<h3 id="Deploy-to-remote-sites"><a href="#Deploy-to-remote-sites" class="headerlink" title="Deploy to remote sites"></a>Deploy to remote sites</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><div class="line">1</div></pre></td><td class="code"><pre><div class="line">$ hexo deploy</div></pre></td></tr></table></figure>
-<p>More info: <a href="https://hexo.io/docs/deployment.html" target="_blank" rel="external">Deployment</a></p>
-
-          
-        
-      
-    </div>
-
-    <div>
-      
-    </div>
-
-    <div>
-      
-    </div>
-
-    <div>
-      
-    </div>
-
-    <footer class="post-footer">
-      
-
-      
-
-      
-
-      
-      
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-
-
-    
   </section>
 
-  
+  <section class="about">
+    <h2>关于</h2>
+    <p>我是 Vutumn。关注 AI 生图与生视频的免费额度、提示词工程和创作工作流，相信先对齐方向、再动手，成品要拿证据说话。</p>
+  </section>
+</main>
 
-
-          </div>
-          
-
-
-          
-
-        </div>
-        
-          
-  
-  <div class="sidebar-toggle">
-    <div class="sidebar-toggle-line-wrap">
-      <span class="sidebar-toggle-line sidebar-toggle-line-first"></span>
-      <span class="sidebar-toggle-line sidebar-toggle-line-middle"></span>
-      <span class="sidebar-toggle-line sidebar-toggle-line-last"></span>
-    </div>
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;width:100%">
+    <span>© 2026 Vutumn</span>
+    <span>Built with GitHub Pages</span>
   </div>
-
-  <aside id="sidebar" class="sidebar">
-    <div class="sidebar-inner">
-
-      
-
-      
-
-      <section class="site-overview sidebar-panel sidebar-panel-active">
-        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
-          <img class="site-author-image" itemprop="image"
-               src="/images/userImage.jpg"
-               alt="haikelde" />
-          <p class="site-author-name" itemprop="name">haikelde</p>
-           
-              <p class="site-description motion-element" itemprop="description">这个人很懒，什么都没留下</p>
-          
-        </div>
-        <nav class="site-state motion-element">
-
-          
-            <div class="site-state-item site-state-posts">
-              <a href="/archives">
-                <span class="site-state-item-count">2</span>
-                <span class="site-state-item-name">日志</span>
-              </a>
-            </div>
-          
-
-          
-
-          
-
-        </nav>
-
-        
-
-        <div class="links-of-author motion-element">
-          
-        </div>
-
-        
-        
-
-        
-        
-
-        
-
-
-      </section>
-
-      
-
-      
-
-    </div>
-  </aside>
-
-
-        
-      </div>
-    </main>
-
-    <footer id="footer" class="footer">
-      <div class="footer-inner">
-        <div class="copyright" >
-  
-  &copy; 
-  <span itemprop="copyrightYear">2017</span>
-  <span class="with-love">
-    <i class="fa fa-heart"></i>
-  </span>
-  <span class="author" itemprop="copyrightHolder">haikelde</span>
-</div>
-
-
-<div class="powered-by">
-  由 <a class="theme-link" href="https://hexo.io">Hexo</a> 强力驱动
-</div>
-
-<div class="theme-info">
-  主题 -
-  <a class="theme-link" href="https://github.com/iissnan/hexo-theme-next">
-    NexT.Mist
-  </a>
-</div>
-
-
-        
-
-        
-      </div>
-    </footer>
-
-    
-      <div class="back-to-top">
-        <i class="fa fa-arrow-up"></i>
-        
-      </div>
-    
-
-  </div>
-
-  
-
-<script type="text/javascript">
-  if (Object.prototype.toString.call(window.Promise) !== '[object Function]') {
-    window.Promise = null;
-  }
-</script>
-
-
-
-
-
-
-
-
-
-  
-
-
-
-
-
-
-
-
-  
-  <script type="text/javascript" src="/lib/jquery/index.js?v=2.1.3"></script>
-
-  
-  <script type="text/javascript" src="/lib/fastclick/lib/fastclick.min.js?v=1.0.6"></script>
-
-  
-  <script type="text/javascript" src="/lib/jquery_lazyload/jquery.lazyload.js?v=1.9.7"></script>
-
-  
-  <script type="text/javascript" src="/lib/velocity/velocity.min.js?v=1.2.1"></script>
-
-  
-  <script type="text/javascript" src="/lib/velocity/velocity.ui.min.js?v=1.2.1"></script>
-
-  
-  <script type="text/javascript" src="/lib/fancybox/source/jquery.fancybox.pack.js?v=2.1.5"></script>
-
-
-  
-
-
-  <script type="text/javascript" src="/js/src/utils.js?v=5.1.0"></script>
-
-  <script type="text/javascript" src="/js/src/motion.js?v=5.1.0"></script>
-
-
-
-  
-  
-
-  
-
-  
-
-
-  <script type="text/javascript" src="/js/src/bootstrap.js?v=5.1.0"></script>
-
-
-
-  
-
-
-  
-
-
-
-
-	
-
-
-
-
-
-  
-
-
-
-
-
-  
-
-
-
-
-
-  
-
-
-
-
-
-
-  
-
-
-
-
-
-  
-
-  
-
-  
-
-  
-
-  
-
+</footer>
 </body>
 </html>
